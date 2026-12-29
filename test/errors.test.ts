@@ -60,3 +60,13 @@ test('logs the same request id as the reply, and nothing after the question mark
   expect(lines[0]).toContain('"request":"GET /nowhere","status":404');
   expect(lines[0]).not.toContain('georgie');
 });
+
+test('makes its own request id and ignores one sent from outside', async () => {
+  const { app, lines } = buildAppWithLog();
+
+  const response = await app.request('/nowhere', { headers: { 'X-Request-Id': 'from-outside' } });
+  const reply = await response.text();
+
+  expect(reply).not.toContain('from-outside');
+  expect(lines[0]).not.toContain('from-outside');
+});

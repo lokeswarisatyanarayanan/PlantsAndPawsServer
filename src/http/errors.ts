@@ -1,6 +1,5 @@
-import type { Context } from 'hono';
 import type { Logger } from 'pino';
-import type { App } from './request-log.ts';
+import type { App, RequestContext } from './request-log.ts';
 
 const statuses = {
   not_found: 404,
@@ -37,7 +36,7 @@ export class AppError extends Error {
   }
 }
 
-function sendError(context: Context, error: AppError) {
-  const requestId: unknown = context.get('requestId');
+function sendError(context: RequestContext, error: AppError) {
+  const requestId = context.get('requestId');
   return context.json({ code: error.code, message: error.message, requestId }, error.status);
 }
