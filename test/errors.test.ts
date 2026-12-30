@@ -2,7 +2,7 @@ import { pino } from 'pino';
 import { expect, test } from 'vitest';
 import { z } from 'zod';
 import { buildApp } from '../src/app.ts';
-import { notFound } from '../src/http/errors.ts';
+import { AppError } from '../src/http/errors.ts';
 
 function buildAppWithLog() {
   const lines: string[] = [];
@@ -25,7 +25,7 @@ test('answers an unknown address with not_found', async () => {
 test('answers with the error a rule throws', async () => {
   const { app } = buildAppWithLog();
   app.get('/missing-pet', () => {
-    throw notFound();
+    throw new AppError('not_found');
   });
 
   const response = await app.request('/missing-pet');

@@ -1,9 +1,10 @@
-import type { Context, Hono } from 'hono';
+import type { OpenAPIHono } from '@hono/zod-openapi';
+import type { Context } from 'hono';
 import type { Logger } from 'pino';
 
 type RequestParts = { Variables: { requestId: string } };
 
-export type App = Hono<RequestParts>;
+export type App = OpenAPIHono<RequestParts>;
 export type RequestContext = Context<RequestParts>;
 
 export function logRequests(app: App, log: Logger) {

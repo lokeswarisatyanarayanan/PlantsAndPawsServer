@@ -13,18 +13,25 @@
     "check:lint": "eslint src test",
     "check:types": "tsc",
     "test": "vitest run",
+    "migrate": "node --env-file=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up --migrations-table migrations",
     "format": "prettier --write ."
   },
   "dependencies": {
     "@hono/node-server": "^2.2.0",
+    "@hono/swagger-ui": "^0.6.6",
+    "@hono/zod-openapi": "^1.7.2",
     "hono": "^5.0.6",
+    "pg": "^8.23.1",
     "pino": "^10.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@eslint/js": "^10.0.1",
     "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
     "eslint": "^10.17.0",
+    "node-pg-migrate": "^9.0.1",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0",

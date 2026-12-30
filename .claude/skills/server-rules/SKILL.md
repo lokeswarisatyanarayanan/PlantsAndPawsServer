@@ -14,7 +14,7 @@ src/
   main.ts        starts the server
   app.ts         builds it, so tests don't need a running server
   settings.ts    reads and checks the settings
-  http/          login check, idempotency keys, errors, request ids
+  http/          login check, idempotency keys, errors, request ids, docs
   database/      the connection, its types, transactions
   features/
     pets/        routes, service, queries, schemas
@@ -79,6 +79,14 @@ These matter most.
 
 - Everything the app uses starts with `/v1`.
 - In `/v1` only add. Never rename or remove a field, because old versions of the app stay on phones for months.
+
+## Docs
+
+- `/docs` shows every request, and `/openapi.json` is the description behind it. Both work locally and online.
+- Every request has a plain title, an example, and the errors it can send back.
+- Long descriptions live in the feature's `schemas` file, never in the routes.
+- Setting up the docs is one clearly named line in `app.ts`.
+- A test checks that every route is in the docs. Never skip a route to make it pass.
 
 ## Tests
 

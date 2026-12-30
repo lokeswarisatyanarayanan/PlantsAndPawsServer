@@ -15,7 +15,7 @@ Follow `server-rules` and `readable-typescript`. This skill only gives the order
 
 ## Then, one step at a time
 
-1. **The shape.** The Zod schemas for what comes in and goes out, with an example. Long API descriptions go here too, never in the routes.
+1. **The shape.** The Zod schemas for what comes in and goes out, with an example. The plain title, the long description and the errors it can send back go here too, never in the routes.
 2. **The SQL.** The queries, each one taking `homeId`. Show the SQL that really runs.
 3. **The rules.** The service, only if there are rules.
 4. **The route.** Connect them, with the right status codes. Four or five lines that read like steps. Any setup code hides behind one clearly named line in `app.ts`.
@@ -25,7 +25,8 @@ Follow `server-rules` and `readable-typescript`. This skill only gives the order
    - no login answers 401
    - someone else's login answers 404
    - for anything that saves, sending it twice saves it once
-6. **Try it.** Give one command to run and what it should show. Never put a real token in the chat or in a file.
+   - it is in the docs, which `test/docs.test.ts` checks for every route
+6. **Try it.** Give one command to run and what it should show. Check how it looks on `/docs`. Never put a real token in the chat or in a file.
 
 No new file until it's worth it. When you show a file, walk through what one request does in it.
 
